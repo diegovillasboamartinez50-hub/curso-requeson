@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso de elaboración de requesón (cottage cheese): materias primas, cultivos y tecnologías de elaboración.">
+<title>Requesón | Curso de elaboración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fffcee;       /* Fondo general crema manteca */
+  --paper: #ffffff;       /* Fondo de las tarjetas de contenido */
+  --ink: #1a1916;         /* Negro carbón para títulos y texto fuerte */
+  --muted: #6e6a5e;       /* Gris cálido para textos secundarios */
+  --green: #f5c400;       /* Reemplaza el verde por amarillo queso */
+  --green-dark: #1a1916;  /* Títulos principales en negro carbón */
+  --sage: #fff3b8;        /* Amarillo pastel suave para fondos sutiles */
+  --gold: #ffd400;        /* Amarillo vibrante para el hero */
+  --line: #efe6c8;        /* Bordes en crema/dorado muy suave */
+  --shadow: 0 14px 40px rgba(26,25,22,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:28px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72}
+button{font:inherit}
+.layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:290px;background:#f4f1e8;border-right:1px solid var(--line);padding:26px 20px 30px;overflow:auto;z-index:20;transition:transform .28s ease}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 30px;padding:0 8px}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:22px}
+/* Título de la barra lateral (.brand strong) */
+.brand strong{display:block;font-family:"Archivo",sans-serif;font-size:19px;line-height:1.15;font-weight:700}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.nav-label{padding:0 9px;color:#8b8b7e;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:12px}
+.nav a{display:block;padding:9px 11px;border-radius:9px;color:#55584f;text-decoration:none;font-size:13px;line-height:1.4;transition:.2s}
+.nav a:hover,.nav a.active{background:#e3e9dc;color:var(--green-dark)}
+.nav a.nav-major {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: #e9efe2;
+  border-left: 3px solid var(--green);
+  letter-spacing: .02em;
+}
+.nav a.nav-major:hover,
+.nav a.nav-major.active {
+  background: var(--green);
+  color: #fff;
+}
+.sidebar-note{margin:28px 8px 0;padding:14px;border:1px solid #e2ddcf;border-radius:12px;color:#77796f;font-size:11px;line-height:1.5}
+.main{margin-left:290px;min-width:0}
+.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,74px);border-bottom:1px solid rgba(220,214,201,.7);background:rgba(251,248,241,.9)}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.menu-toggle{display:none;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 12px;color:var(--green-dark)}
+.hero{padding:clamp(32px,5vw,72px) clamp(22px,5vw,74px) 48px}
+.hero-card{min-height:400px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:22px;background:#e9e9d9;box-shadow:var(--shadow)}
+.hero-copy{padding:clamp(30px,5vw,66px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:18px}
+/* Título principal del hero (.hero h1) */
+.hero h1{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(46px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin:0 0 16px;color:#30372d}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(18px,2vw,23px);color:#626b58;margin:0 0 26px}
+.hero-desc{font-size:14px;color:#687064;max-width:360px;margin:0}
+.hero-photo{min-height:400px;position:relative;background:#e9e9d9;overflow:hidden;display:grid;place-items:center;padding:24px}
+.hero-photo img{max-width:100%;max-height:600px;object-fit:contain}
+.content-wrap{max-width:1050px;padding:0 clamp(22px,5vw,74px) 90px}
+.intro-strip{display:flex;align-items:center;gap:14px;padding:17px 20px;margin:0 0 34px;border:1px solid #e4e8dc;background:#f1f4ec;border-radius:13px;color:#596653;font-size:13px}
+.intro-strip span{font-size:21px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,48px);box-shadow:0 8px 28px rgba(55,53,39,.035)}
+article + article { margin-top: 34px; }
+/* Títulos de cada sección (article h2) */
+article h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.2;color:var(--green-dark);margin:46px 0 18px;padding-top:12px;scroll-margin-top:20px}
+article h2:first-child{margin-top:0}
+article h2.major{font-size:clamp(29px,3.5vw,39px);border-bottom:1px solid var(--line);padding-bottom:17px;margin-top:54px}
+article h2.major:first-child{margin-top:0}
+article p{margin:0 0 16px;color:#55574f;font-size:15px}
+article ul,article ol{padding-left:24px;margin:5px 0 22px;color:#55574f}
+article li{padding:3px 0 3px 4px;font-size:15px}
+article li::marker{color:var(--green)}
+article p:has(+ p){}
+article h2 + p{margin-top:0}
+.footer{padding:26px clamp(22px,5vw,74px) 45px;color:#8b8a7e;font-size:11px}
+.course-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 18px 0 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.course-table th {
+  background: #dfe8d8;
+  color: var(--green-dark);
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 18px;
+}
+.course-table td {
+  padding: 16px 18px;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.course-table td:first-child {
+  width: 34%;
+}
+
+.callout-warn {
+  margin: 18px 0 24px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 5px solid #9b5523;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.callout-warn strong {
+  color: #2c2d27;
+  }
+  /* Adaptación a paleta Amarillo Queso + Crema + Negro */
+.sidebar { background: #fbf6e2; border-right-color: var(--line); }
+.brand-mark { background: var(--ink); color: var(--gold); }
+.nav a:hover, .nav a.active { background: #fff0a6; color: var(--ink); font-weight: 600; }
+
+.nav a.nav-major {
+  background: var(--gold);
+  color: var(--ink);
+  border-left: 4px solid var(--ink);
+}
+.nav a.nav-major:hover, .nav a.nav-major.active {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.topbar { background: rgba(255,252,238,.92); border-bottom-color: var(--line); }
+
+.hero-card, .hero-photo { background: var(--gold); }
+.eyebrow { color: var(--ink); }
+.hero h1 { color: var(--ink); }
+.hero-sub, .hero-desc { color: #3a351c; }
+
+.intro-strip { background: #fff6cc; border-color: #f2dfa0; color: #473f1e; }
+
+.course-table th { background: #fff0a6; color: var(--ink); }
+article p, article li { color: #3d3b34; }
+article li::marker { color: #d9a700; }
+.sidebar {
+  background: #fff7d1;
+  border-right-color: #eedb8c;
+}
+
+.hero-card,
+.hero-photo {
+  background: #fff3b8;
+}
+
+.eyebrow {
+  color: #7a5f00; /* Dorado oscuro para que no se pierda sobre el amarillo pastel */
+}
+article h2.tech-header {
+  background: #fff3b8;
+  border: 1px solid #eedb8c;
+  border-left: 6px solid var(--ink);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin: 0 0 28px;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.tech-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffd400;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.tech-title {
+  display: block;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+}
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 22px 0 28px;
+}
+.video-box {
+  border: 4px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1916;
+  aspect-ratio: 9 / 16;
+  box-shadow: var(--shadow);
+}
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.media-collage {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 18px;
+  margin: 22px 0 28px;
+  align-items: stretch;
+}
+.photo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.photo-card {
+  border: 4px solid var(--gold);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1916;
+  aspect-ratio: 1 / 1;
+  box-shadow: var(--shadow);
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.media-collage .video-box {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 420px;
+}
+@media (max-width: 640px) {
+  .media-collage {
+    grid-template-columns: 1fr;
+  }
+  .photo-stack {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .media-collage .video-box {
+    aspect-ratio: 9 / 16;
+    height: auto;
+  }
+}
+.photo-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+@media (max-width: 640px) {
+  .photo-row-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+.split-media-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 18px 0 28px;
+  align-items: stretch;
+}
+.split-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.split-text .course-table {
+  margin: 0;
+}
+.highlight-title {
+  background: #fff3b8;
+  border: 1px solid #eedb8c;
+  border-left: 5px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.split-media-text .video-box {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 440px;
+}
+@media (max-width: 768px) {
+  .split-media-text {
+    grid-template-columns: 1fr;
+  }
+  .split-media-text .video-box {
+    aspect-ratio: 9 / 16;
+    height: auto;
+    min-height: 360px;
+  }
+}
+@media(max-width:900px){
+ .sidebar{transform:translateX(-100%);box-shadow:var(--shadow);width:min(320px,86vw)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-toggle{display:inline-flex;align-items:center;gap:8px}
+ .hero-card{grid-template-columns:1fr;}
+ .hero-copy{min-height:280px}
+ .hero-photo{min-height:300px;grid-row:1}
+}
+@media(max-width:520px){
+ .topbar{height:58px;padding:0 18px}
+ .hero{padding:22px 16px 30px}
+ .hero-card{border-radius:16px}
+ .hero-copy{padding:30px 24px}
+ .hero-photo{min-height:230px}
+ .content-wrap{padding:0 16px 55px}
+ article{padding:23px 20px;border-radius:14px}
+ article p,article li{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✳</div><div><strong>Requesón</strong><small>Material de curso</small></div></div>
+  <div class="nav-label">Contenido del curso</div>
+  <nav class="nav"><a href="#tema-1">Requesón (cottage cheese)</a>
+<a href="#tema-2">Qué leche se puede utilizar para estas tecnologías</a>
+<a href="#tema-3">Composición del cultivo</a>
+<a href="#tema-4">Rangos de temperatura</a>
+<a href="#tema-5">1. Lactococcus lactis subsp. lactis</a>
+<a href="#tema-6">2. Lactococcus lactis subsp. cremoris</a>
+<a href="#tema-7">3. Lactococcus lactis subsp. diacetylactis</a>
+<a href="#tema-8">Leuconostoc</a>
+<a href="#tema-9">Funciones e impacto</a>
+<a href="#tema-10" class="nav-major">TECNOLOGÍA Nº1 MÉTODO ÁCIDO–CUAJO</a>
+<a href="#tema-11">1. Preparación de la leche</a>
+<a href="#tema-12">2. Adición de cloruro de calcio.</a>
+<a href="#tema-13">4. Adición del cuajo.</a>
+<a href="#tema-14">Opciones de traslado según el volumen del lote</a>
+<a href="#tema-15">Para elaboración en casa (5–50 L):</a>
+<a href="#tema-16">Para producción artesanal y a pequeña escala (50–500 L):</a>
+<a href="#tema-17">6. Drenaje (autoprensado).</a>
+<a href="#tema-18">Duración del drenaje</a>
+<a href="#tema-19">Condiciones de drenaje</a>
+<a href="#tema-20">Cómo el drenaje afecta la textura</a>
+<a href="#tema-21">7. Manejo de la cuajada después del drenaje.</a>
+<a href="#tema-22">Herramientas para desmenuzar</a>
+<a href="#tema-23">Cómo desmenuzar la cuajada</a>
+<a href="#tema-24">8. Envasado y almacenamiento.</a>
+<a href="#tema-25">Envasado.</a>
+<a href="#tema-26">Almacenamiento.</a>
+<a href="#tema-27" class="nav-major">TECNOLOGÍA N.º 2 COAGULACIÓN ÁCIDO-TÉRMICA</a>
+<a href="#tema-28">1. Preparación de la leche.</a>
+<a href="#tema-29">2. Adición de cloruro de calcio.</a>
+<a href="#tema-30">3. Adición de cultivos iniciadores.</a>
+<a href="#tema-31">Condiciones domésticas.</a>
+<a href="#tema-32">Condiciones de producción.</a>
+<a href="#tema-33">5. Corte del cuajo y calentamiento hasta 38–42 °C.</a>
+<a href="#tema-34">Parámetros de calentamiento.</a>
+<a href="#tema-35">Herramientas utilizadas:</a>
+<a href="#tema-36">Cómo influye la temperatura final de calentamiento en la calidad del requesón:</a>
+<a href="#tema-37">Calentamiento de la cuajada en pequeños volúmenes (hasta 4 litros) en casa.</a>
+<a href="#tema-38">6. Moldeado (traslado de la cuajada) después del calentamiento a 38–42 °C</a>
+<a href="#tema-39">Métodos de transferencia de la cuajada.</a>
+<a href="#tema-40">Moldeado de la cuajada calentada en el horno</a>
+<a href="#tema-41">7. Drenaje (autoprensado).</a>
+<a href="#tema-42">8. Manipulación del requesón después del drenaje.</a>
+<a href="#tema-43">9. Envasado y almacenamiento.</a>
+<a href="#tema-44">Envasado.</a>
+<a href="#tema-45">Almacenamiento.</a>
+<a href="#tema-46">Por qué el cuajado se transfiere a pH 4,6.</a></nav>
+  <div class="sidebar-note">Curso de elaboración<br><strong>Requesón · Cottage cheese</strong></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰ <span>Temas</span></button>
+    <div class="crumb">FORMACIÓN LÁCTEA <span style="color:#c5bda9">/</span> ELABORACIÓN</div>
+  </header>
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <div class="eyebrow">Curso de elaboración</div>
+        <h1>Requesón</h1>
+        <p class="hero-sub">Curso de elaboración · cottage cheese</p>
+        <p class="hero-desc">Conocé las materias primas, los cultivos iniciadores y las dos tecnologías de elaboración.</p>
+      </div>
+      <div class="hero-photo">
+  <img src="https://drive.google.com/thumbnail?id=1XYkIk6OKqzOnwq-wFjXZizmgn6_aSJSN&sz=w1600" alt="Requesón artesanal" onerror="this.style.display='none'">
+</div>
+    </div>
+  </section>
+  <div class="content-wrap">
+    <div class="intro-strip"><span>🥛</span><div>Material de consulta del curso. Utilizá el menú lateral para navegar entre los temas y las etapas del proceso.</div></div>
+    <article><h2 id="tema-1" class="major">Requesón (cottage cheese)</h2>
+<p>El requesón (cottage cheese) es un producto lácteo fermentado fresco elaborado mediante la coagulación de las proteínas de la leche, seguida de la eliminación de una parte del suero. A diferencia de la mayoría de los quesos, no se somete a maduración: se consume prácticamente inmediatamente después de finalizar el desuerado y alcanzar el contenido de humedad y la consistencia deseados.</p>
+<p>El requesón (cottage cheese) tiene un alto contenido de proteína láctea y un periodo de conservación limitado.</p>
+<p>Tiene un sabor lácteo limpio, con una acidez agradable y refrescante. Dependiendo del método de elaboración, del contenido de grasa de la leche y de la cantidad de humedad retenida, su textura puede variar desde delicada y cremosa hasta blanda y maleable, o más firme y desmenuzable.</p>
+<p>Puede consumirse solo y también se utiliza para preparar syrniki, platos horneados, rellenos, cremas y diversos postres.</p>
+<h2 id="tema-2">Qué leche se puede utilizar</h2>
+
+<table class="course-table">
+  <thead>
+    <tr>
+      <th>Tecnología</th>
+      <th>Leche adecuada</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Coagulación mixta ácido–cuajo</td>
+      <td>Leche cruda, o pasteurizada a baja temperatura apta para quesería.</td>
+    </tr>
+    <tr>
+      <td>Coagulación ácido–térmica</td>
+      <td>Los mismos tipos, y leche comercial pasteurizada de vida corta, refrigerada a +2…+5 °C.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout-warn">
+  <strong>No usar</strong> leche UHT ni leche de larga duración: no sirven para estas tecnologías.
+</div>
+<p>La pasteurización o la termización solo son necesarias cuando se trabaja con leche cruda.</p>
+<p>Si la leche ya ha sido pasteurizada, no es necesario realizar ningún tratamiento térmico adicional. Se omite la etapa de pasteurización o termización y el posterior enfriamiento, y se pasa directamente a la adición del cultivo iniciador a la leche.</p>
+<p>Para ambas tecnologías de elaboración de Requesón (cottage cheese) se utiliza un cultivo iniciador mesófilo.</p>
+<p>La función principal del cultivo es producir ácido láctico y reducir gradualmente el pH de la leche durante la coagulación.</p>
+<h2 id="tema-3" class="">Composición del cultivo</h2>
+<p>Lactococcus lactis subsp. lactis<br>Lactococcus lactis subsp. cremoris<br>Lactococcus lactis subsp. diacetylactis<br>Leuconostoc mesenteroides</p>
+<h2 id="tema-4">Rangos de temperatura</h2>
+
+<table class="course-table">
+  <thead>
+    <tr>
+      <th>Temperatura</th>
+      <th>Actividad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>28–32 °C</td>
+      <td><strong>Rango óptimo de trabajo.</strong> El cultivo crece activamente y proporciona una acidificación intensa y estable.</td>
+    </tr>
+    <tr>
+      <td>24–28 °C</td>
+      <td>Actividad moderada. El cultivo continúa creciendo, pero la velocidad de producción de ácido láctico disminuye.</td>
+    </tr>
+    <tr>
+      <td>20–24 °C</td>
+      <td>Acidificación lenta. El cultivo continúa creciendo, pero la producción de ácido láctico se desarrolla mucho más lentamente.</td>
+    </tr>
+    <tr>
+      <td>15–20 °C</td>
+      <td>Actividad baja. El crecimiento microbiano y la acidificación se ralentizan significativamente.</td>
+    </tr>
+    <tr>
+      <td>Por debajo de 15 °C</td>
+      <td>Actividad mínima. La acidificación se vuelve muy lenta y prácticamente se detiene.</td>
+    </tr>
+  </tbody>
+</table>
+<p>Los microorganismos mesófilos pueden soportar una exposición breve a temperaturas de aproximadamente 40 °C. Con una exposición prolongada a esta temperatura, su actividad disminuye y parte de las células muere.</p>
+<p><strong style="font-size: 25px;">Lactococcus lactis</strong><br>El principal grupo de bacterias mesófilas, dividido en varias subespecies. En la industria láctea se utilizan con mayor frecuencia tres subespecies.</p>
+<h2 id="tema-5" class="" style="font-size: 25px;">1. Lactococcus lactis subsp. lactis</h2>
+<table class="course-table">
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Producción de ácido</strong></td>
+      <td>Fuerte productor de ácido</td>
+    </tr>
+    <tr>
+      <td><strong>Producción de gas</strong></td>
+      <td>No productor de gas (no aromatizante)</td>
+    </tr>
+    <tr>
+      <td><strong>Textura</strong></td>
+      <td>La textura del queso permanece sin ojos microbianos; solo pueden aparecer ojos mecánicos según la técnica de moldeo</td>
+    </tr>
+    <tr>
+      <td><strong>Sabor y aroma</strong></td>
+      <td>Desarrolla un marcado sabor y aroma lácteo y ligeramente picante</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="tema-6" class="">2. Lactococcus lactis subsp. cremoris</h2>
+<table class="course-table">
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Producción de ácido</strong></td>
+      <td>Productor de ácido más débil en comparación con <em>Lc. lactis</em> subsp. <em>lactis</em></td>
+    </tr>
+    <tr>
+      <td><strong>Producción de gas</strong></td>
+      <td>No productor de gas</td>
+    </tr>
+    <tr>
+      <td><strong>Sabor y aroma</strong></td>
+      <td>Aporta un sabor y aroma cremosos</td>
+    </tr>
+    <tr>
+      <td><strong>Combinación</strong></td>
+      <td>En combinación con <em>Lc. lactis</em> subsp. <em>lactis</em>, las culturas refuerzan mutuamente su actividad</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="tema-7" class="">3. Lactococcus lactis subsp. diacetylactis</h2>
+<table class="course-table">
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Producción de ácido</strong></td>
+      <td>Débil productor de ácido</td>
+    </tr>
+    <tr>
+      <td><strong>Producción de gas</strong></td>
+      <td>Productor de gas (aromatizante). Produce una pequeña cantidad de CO₂</td>
+    </tr>
+    <tr>
+      <td><strong>Sabor y textura</strong></td>
+      <td>Aporta a los quesos un sabor cremoso, dulce-cremoso y mantecoso con pequeños ojos de gas</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="tema-8" class="">Leuconostoc</h2>
+<ul><li>Débiles productores de ácido</li><li>Microorganismos productores de gas y de aroma</li></ul>
+<p>Producen:</p>
+<ul><li>CO₂</li><li>diacetilo</li><li>etanol</li><li>otros compuestos volátiles</li></ul>
+<h2 id="tema-9" class="">Funciones e impacto</h2>
+<ul><li>Intensifican el sabor dulce-cremoso y mantecoso del queso</li><li>La producción de gas conduce a la formación de numerosos ojos microbianos de forma redonda u ovalada</li></ul>
+<p>Las especies más utilizadas en quesería son:</p>
+<ul><li>Leuconostoc mesenteroides</li><li>Leuconostoc cremoris</li></ul>
+</article>
+
+<article>
+<h2 id="tema-10" class="tech-header">
+  <span class="tech-badge">Tecnología Nº 1</span>
+  <span class="tech-title">MÉTODO ÁCIDO–CUAJO</span>
+</h2>
+<h2 id="tema-11" class="">1. Preparación de la leche</h2>
+<p>La leche cruda debe pasteurizarse o termizarse, y luego enfriarse a 20–24 °C.<br>La temperatura del ambiente debe corresponder a la temperatura de la leche, para que no se enfríe (si la temperatura ambiente es inferior a +20 °C) ni se caliente (si la temperatura ambiente es superior a +25 °C).</p>
+<div class="video-grid">
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1rHSEqt9T6W8gWhX7tqtnTCF46KDAhWKe/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1Bs9rjYMA6hEp0Gx5R5CtXgH8HSHYNybd/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<h2 id="tema-12" class="">2. Adición de cloruro de calcio.</h2>
+<p>Añadir cloruro de calcio seco, disolviéndolo previamente en una pequeña cantidad de agua filtrada a temperatura ambiente.<br>Mezclar bien.<br>3. Adición de cultivos iniciadores.</p>
+<p>Pesar el cultivo iniciador en una balanza de precisión (0,000 g) según la hoja técnica.<br>Añadir una pequeña cantidad de agua filtrada a temperatura ambiente y mezclar cuidadosamente.</p>
+<p>Verter la mezcla preparada en la leche y mezclar durante 1 minuto.</p>
+<p>El cultivo también puede añadirse sin disolver en agua:<br>— espolvorearlo uniformemente sobre la superficie de la leche,<br>— dejar 2–5 minutos para su hidratación,<br>— mezclar suavemente en todo el volumen de la leche.</p>
+<p>Cubrir la leche con una tapa y dejar reposar durante 30–60 minutos.</p>
+<h2 id="tema-13" class="">4. Adición del cuajo.</h2>
+<p>Calcule la cantidad necesaria de cuajo,<br>reduzca la dosis calculada 10 veces y luego pésela con precisión.</p>
+<p>Disuelva el cuajo en una pequeña cantidad de agua filtrada a temperatura ambiente<br>y añádalo a la leche, mezclando bien en todo el volumen durante 1 minuto.</p>
+<p>Cubra la leche y déjela hasta alcanzar el pH objetivo de 4,6,<br>lo que tarda 16–24 horas desde el momento en que se añadió el cultivo iniciador.<br>5. Moldeado (traslado del coágulo con cucharón).</p>
+<p>Una vez que el coágulo alcance el pH objetivo de 4,6<br>(16–24 horas después de añadir el cultivo iniciador),<br>retire el exceso de suero de la superficie.</p>
+<p>Comience a trasladar el coágulo:</p>
+<p>— con un cucharón metálico para pequeños lotes domésticos<br>— con un cazo metálico grande o un bol metálico para volúmenes mayores,<br>lo que permite un traslado más rápido y ayuda a conservar la estructura del coágulo</p>
+<h2 id="tema-14" class="">Opciones de traslado según el volumen del lote</h2>
+<h2 id="tema-15" class="">Para elaboración en casa (5–50 L):</h2>
+<ul><li>moldes pequeños perforados para queso</li><li>colador forrado con tela quesera</li><li>bolsas pequeñas y medianas de poliéster o tela quesera</li></ul>
+<h2 id="tema-16" class="">Para producción artesanal y a pequeña escala (50–500 L):</h2>
+<ul><li>moldes grandes perforados para varios kilogramos</li><li>bolsas grandes de drenaje de poliéster (10–30 kg)</li><li>mesas de drenaje inclinadas, forradas con tela quesera</li><li>carros/cubetas de drenaje con fondo perforado</li></ul>
+<p>El coágulo debe ser denso, brillante y sin grietas.<br>Si aparecen grietas, significa que la dosis de cuajo fue demasiado alta,<br>y la próxima vez debe reducirse.</p>
+<div class="media-collage">
+  <div class="photo-stack">
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=1iDU8fAVYDKoxZZ28bJFzqxfXTSuyz3z7&sz=w1000" alt="Estado del coágulo - Foto 2">
+    </div>
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=1fc36m-83uqG2UW0Qqucv3ZOeDKbLiRjw&sz=w1000" alt="Estado del coágulo - Foto 3">
+    </div>
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=19jbc-7SpjrzftQWMUWlNlKOHoLqNtSZN&sz=w1000" alt="Estado del coágulo - Foto 4">
+    </div>
+  </div>
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1ZWboyU6aK9aH8aho6XwZ1t1pFbahodhK/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<div class="media-collage">
+  <div class="photo-stack">
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=1maUEHH6EVSSFwiQbgeceWkE6LvIFjhga&sz=w1000" alt="Estado del coágulo - Foto 5">
+    </div>
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=1pAF94dE9sR_TvesQufl1loHK4DmJz45_&sz=w1000" alt="Estado del coágulo - Foto 6">
+    </div>
+    <div class="photo-card">
+      <img src="https://drive.google.com/thumbnail?id=1UxlRhnSM-EzIIRx_w8c5w01Z4VQPPYw0&sz=w1000" alt="Estado del coágulo - Foto 7">
+    </div>
+  </div>
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1qGGl08DtUdStxdGMtZlMANIX4K8J00vy/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<div class="photo-row-4">
+  <div class="photo-card">
+    <img src="https://drive.google.com/thumbnail?id=1F-nTjs3xiM530hIP02brBB2Xu3VyTJza&sz=w1000" alt="Proceso de elaboración - Foto 8">
+  </div>
+  <div class="photo-card">
+    <img src="https://drive.google.com/thumbnail?id=1hT7eWjbV8-kKbvD1JO_8bNuVxq-G2gml&sz=w1000" alt="Proceso de elaboración - Foto 9">
+  </div>
+  <div class="photo-card">
+    <img src="https://drive.google.com/thumbnail?id=1ypZ7esb4hHd1S7KYcpKt_WKrGHoSiMP_&sz=w1000" alt="Proceso de elaboración - Foto 10">
+  </div>
+  <div class="photo-card">
+    <img src="https://drive.google.com/thumbnail?id=1wMx0lXILO32hOjc76DGS5Nq0G3-cIPYt&sz=w1000" alt="Proceso de elaboración - Foto 11">
+  </div>
+</div>
+<p style="font-size: 25px; font-weight: 700;">La transferencia del cuajo puede realizarse de dos maneras:</p>
+<div class="split-media-text">
+  <div class="split-text">
+    <table class="course-table">
+      <tbody>
+        <tr>
+          <td><strong>Método 1:</strong> Usando un cucharón o cazo metálico, retirando el cuajo en porciones grandes.</td>
+        </tr>
+        <tr>
+          <td><strong>Método 2:</strong> Realizando un corte vertical del cuajo y transfiriendo cubos grandes con un cucharón o cazo.</td>
+        </tr>
+        <tr>
+          <td>Ambos métodos son adecuados — elija el que resulte más cómodo y mejor se adapte a la textura deseada del cuajo.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="highlight-title">El tamaño de las piezas de cuajo durante la colocación influye directamente en la humedad del producto final:</p>
+
+    <table class="course-table">
+      <tbody>
+        <tr>
+          <td>Porciones grandes o cubos grandes retienen más humedad — el cuajo resulta más tierno y jugoso.</td>
+        </tr>
+        <tr>
+          <td>Piezas pequeñas o una colocación demasiado frecuente aceleran el drenaje del suero — el producto se vuelve más seco y firme.</td>
+        </tr>
+        <tr>
+          <td>El método de colocación es una herramienta clave para regular la humedad y la textura del cuajo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="video-box">
+    <iframe src="https://drive.google.com/file/d/1bemoInL2jQPWIKPrNLqMYTnOyks2vL_Z/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+<p style="font-size: 25px; font-weight: 700;">Para el corte vertical del cuajo en casa se puede utilizar:</p>
+<ul><li>un cuchillo largo</li><li>un pincho (brocheta)</li><li>una espátula metálica fina</li></ul>
+<p style="font-size: 25px; font-weight: 700;">En producción profesional se utiliza equipamiento especializado:</p>
+<ul><li>liras verticales para cuajo</li><li>marcos de cuchillas de acero inoxidable</li></ul>
+<p>Con un pH correcto en el momento de la extracción,<br>leche apta para quesería<br>y una técnica adecuada de transferencia del cuajo,<br>no se producen pérdidas de proteína,<br>lo que garantiza máximo rendimiento y una textura estable del requesón.</p>
+<h2 id="tema-17" class="">6. Drenaje (autoprensado).</h2>
+<p>Después de colocar el cuajo en los moldes, comienza la separación natural del suero.<br>Este proceso es esencial para desarrollar la estructura y el nivel de humedad del requesón.</p>
+<h2 id="tema-18" class="">Duración del drenaje</h2>
+<p>— Mínimo: 12 horas<br>— Máximo: 24 horas<br>El tiempo se cuenta desde el momento en que el cuajo se coloca en los moldes.</p>
+<h2 id="tema-19" class="">Condiciones de drenaje</h2>
+<p>— Temperatura ambiente: 18 – 22°C<br>— Los moldes deben colocarse sobre una superficie de drenaje,<br>permitiendo que el suero fluya de forma natural, sin presión desde arriba.</p>
+<h2 id="tema-20" class="">Cómo el drenaje afecta la textura</h2>
+<p>Drenaje más corto (12 horas):</p>
+<ul><li>el requesón permanece más húmedo, tierno y jugoso,</li><li>la estructura es más suave y delicada.</li></ul>
+<p>Drenaje más largo (hasta 24 horas):</p>
+<ul><li>el requesón libera más suero,</li><li>la estructura se vuelve más firme y seca,</li><li>el sabor se vuelve más concentrado y pronunciado.</li></ul>
+<h2 id="tema-21" class="">7. Manejo de la cuajada después del drenaje.</h2>
+<p>Una vez finalizado el drenaje, la cuajada debe desmenuzarse.<br>Esto hace que la masa sea uniforme, suelta y lista para el salado.</p>
+<h2 id="tema-22" class="">Herramientas para desmenuzar</h2>
+<p>Para producción doméstica:</p>
+<ul><li>mano limpia,</li><li>espátula,</li><li>cuchara de madera,</li><li>tenedor,</li><li>espátula de silicona.</li></ul>
+<p>Para producción artesanal o a pequeña escala:</p>
+<ul><li>palas perforadas,</li><li>mezcladoras de paletas,</li><li>desmenuzadores especiales de cuajada.</li></ul>
+<h2 id="tema-23" class="">Cómo desmenuzar la cuajada</h2>
+<ul><li>separar suavemente la masa,</li><li>romper las capas,</li><li>deshacer los trozos grandes,</li><li>lograr una distribución uniforme del grano.</li></ul>
+<p>El desmenuzado es importante porque permite:</p>
+<ul><li>eliminar capas compactas grandes,</li><li>asegurar una humedad uniforme,</li><li>preparar la cuajada para el envasado posterior.</li></ul>
+<p>Cuanto más cuidadosamente se desmenuza la cuajada,<br>más suave es la estructura y más uniforme la textura del producto final.</p>
+<h2 id="tema-24" class="">8. Envasado y almacenamiento.</h2>
+<p>Después del desmenuzado, la cuajada está lista para el envasado y enfriamiento.</p>
+<h2 id="tema-25" class="">Envasado.</h2>
+<p>En casa:</p>
+<ul><li>la cuajada se reparte en recipientes de plástico con tapa,</li><li>o se coloca en frascos de vidrio o recipientes de cerámica.</li></ul>
+<p>En volúmenes de producción:</p>
+<ul><li>se envasa en bandejas aptas para alimentos,</li><li>o en bolsas al vacío.</li></ul>
+<h2 id="tema-26" class="">Almacenamiento.</h2>
+<ul><li>temperatura de almacenamiento: 2–4 °C,</li><li>vida útil recomendada: 3 a 10 días,</li><li>en casa, la cuajada debe mantenerse siempre cubierta para que no se seque.</li></ul>
+<p>Para grandes volúmenes (producción):</p>
+<ul><li>en bandejas — es necesaria película o tapas para evitar el secado,</li><li>a granel — cubrir con tela de algodón o película.</li></ul>
+<p>Importante:<br>cuanto más rápido se enfría la cuajada a 2–4 °C después del drenaje,<br>mejor se conservan su ternura, humedad y sabor limpio.</p>
+</article>
+
+<article>
+<h2 id="tema-27" class="tech-header">
+  <span class="tech-badge">Tecnología Nº 2</span>
+  <span class="tech-title">COAGULACIÓN ÁCIDO-TÉRMICA</span>
+</h2>
+<p>Para esta tecnología se puede utilizar leche comercial pasteurizada con una vida útil corta, conservada en refrigeración a +2…+5 °C.</p>
+<p>La leche sometida a tratamiento de ultra alta temperatura (UHT) y la leche de larga duración no son adecuadas para esta tecnología.</p>
+<p>Cuando se utiliza leche comercial pasteurizada, no es necesario realizar ningún tratamiento térmico adicional. Se omite la etapa de pasteurización o termización y el posterior enfriamiento.</p>
+<p>La leche se calienta hasta la temperatura de adición del cultivo iniciador mesófilo — 28–32 °C — y se pasa directamente a añadir el cultivo iniciador a la leche.</p>
+<p>Cuando se utiliza leche pasteurizada comercial,<br>se omiten los pasos 1 y 2 — pasteurización y adición de cloruro de calcio,<br>ya que la materia prima ya ha pasado por un tratamiento térmico y ha sido estabilizada en la planta láctea.</p>
+<p>La leche debe calentarse hasta la temperatura de adición del cultivo iniciador — 28–32 °C.</p>
+<h2 id="tema-28" class="">1. Preparación de la leche.</h2>
+<p>La leche cruda debe ser pasteurizada o termizada,<br>y luego enfriada a 28–32 °C.</p>
+<h2 id="tema-29" class="">2. Adición de cloruro de calcio.</h2>
+<p>Añadir cloruro de calcio seco, previamente disuelto en una pequeña cantidad de agua filtrada a temperatura ambiente. Mezclar bien.</p>
+<h2 id="tema-30" class="">3. Adición de cultivos iniciadores.</h2>
+<p>Pese el cultivo iniciador en una balanza de joyería (precisión 0,000 g) según la ficha técnica,<br>añada una pequeña cantidad de agua filtrada a temperatura ambiente y mezcle bien.</p>
+<p>Vierta la mezcla preparada en la leche y remueva durante 1 minuto.</p>
+<p>El cultivo iniciador también puede añadirse sin disolver en agua:<br>espárzalo uniformemente sobre la superficie de la leche,<br>deje 2–5 minutos para la hidratación,<br>luego mezcle suavemente en todo el volumen de la leche.</p>
+<p>En condiciones domésticas, puede utilizarse nata agria (sour cream) en lugar de un cultivo comercial.<br>Contiene bacterias lácticas mesófilas necesarias para la fermentación de la leche.</p>
+<p>Dosificación de la nata agria.</p>
+<p>Para la fermentación, utilice aproximadamente:<br>30–50 g (1 cucharada colmada) de nata agria por cada 2 litros de leche.</p>
+<p>La nata agria se mezcla primero con una pequeña cantidad de leche para obtener una mezcla homogénea,<br>luego se añade al volumen principal y se remueve durante 1 minuto.</p>
+<p>Importante: la nata agria es adecuada solo para la producción doméstica de requesón y pequeños volúmenes.</p>
+<p>4. Coagulación y formación del cuajo<br>hasta pH ≈ 4,6.</p>
+<p>Cubra la leche con una tapa y déjela en un lugar cálido hasta que alcance pH 4,6<br>(en promedio unas 12 horas).</p>
+<p>Si la leche se enfría en condiciones domésticas,<br>o si en producción la temperatura de la leche no se mantiene en 28–32 °C,<br>el proceso de formación del cuajo puede durar hasta 22 horas.</p>
+<h2 id="tema-31" class="">Condiciones domésticas.</h2>
+<p>La temperatura ambiente no debe ser inferior a 25 °C,<br>para evitar que la leche se enfríe en exceso.</p>
+<p>Cuanto más baja sea la temperatura de la leche,<br>más tiempo se necesitará para la formación del cuajo.</p>
+<h2 id="tema-32" class="">Condiciones de producción.</h2>
+<p>En producción, la temperatura se controla:</p>
+<p>— la sala se mantiene a 20–24 °C,<br>— la leche se mantiene en cubas con camisa térmica o sistema de calentamiento,<br>lo que evita su enfriamiento.</p>
+<h2 id="tema-33" class="">5. Corte del cuajo y calentamiento hasta 38–42 °C.</h2>
+<p>Después de que se ha formado el cuajo ácido, se procede al corte y calentamiento,<br>lo que acelera la separación del suero y forma la estructura del cuajo.</p>
+<p>En casa<br>Corte:</p>
+<ul><li>usar un cuchillo largo, brocheta o espátula fina</li><li>realizar cortes verticales, dividiendo el cuajo en columnas de 2–3 cm</li><li>luego cortar con cuidado en sentido transversal, formando piezas de 2–3 cm</li></ul>
+<p>En producción a pequeña escala (50–500 L)<br>Corte:</p>
+<ul><li>se utiliza una lira vertical — formando columnas de 2–3 cm</li><li>se utiliza una lira horizontal para formar cubos de 2–3 cm</li></ul>
+<p>En los siguientes videos, utilizo leche pasteurizada de tienda<br>con un contenido de proteína del 3,0%.</p>
+<p>Con este nivel de proteína:</p>
+<ul><li>el cuajo es más débil y menos elástico;</li><li>se rompe con mayor facilidad durante el mezclado;</li><li>las partículas de cuajo se forman en fragmentos más pequeños.</li></ul>
+<p>Cuando utilizamos leche cruda apta para quesería<br>con un rango normal de proteína de 3,2–3,6%, obtenemos:</p>
+<ul><li>un cuajo más denso, brillante y elástico;</li><li>partículas de cuajo más grandes durante el mezclado.</li></ul>
+<p>Después del corte del coágulo comienza la etapa de calentamiento,<br>cuyos objetivos principales son:</p>
+<ul><li>reforzar la estructura del grano de cuajada,</li><li>activar la separación del suero,</li><li>formar el contenido de humedad deseado del requesón.</li></ul>
+<h2 id="tema-34" class="">Parámetros de calentamiento.</h2>
+<p>Temperatura inicial de calentamiento:<br>28–32 °C,<br>pero puede ser más baja si la leche se ha enfriado<br>porque la temperatura no se mantuvo durante la formación del coágulo.<br>En este caso, el calentamiento comienza desde la temperatura real del coágulo.</p>
+<p>Temperatura final de calentamiento:<br>38–42 °C</p>
+<p>El aumento de temperatura debe ser gradual:</p>
+<ul><li>velocidad de calentamiento: aproximadamente 1 °C cada 2 minutos,</li><li>tiempo total para alcanzar 38–42 °C: 20–30 minutos.</li></ul>
+<p>⚠️ Un calentamiento demasiado rápido vuelve los granos frágiles y secos.<br>⚠️ Un calentamiento suave y gradual permite obtener una textura delicada y uniforme.<br>⚠️ Un calentamiento excesivamente lento produce un requesón demasiado húmedo y ácido,<br>con una estructura pastosa o untuosa.</p>
+<p>La agitación durante el calentamiento es necesaria para:</p>
+<ul><li>asegurar un calentamiento uniforme del grano,</li><li>evitar que las partículas se aglomeren,</li><li>controlar la separación del suero.</li></ul>
+<p>La agitación se realiza durante todo el proceso de calentamiento.</p>
+<p>Para volúmenes pequeños<br>(condiciones domésticas, 5–50 L), la agitación debe ser suave y lenta.</p>
+<h2 id="tema-35" class="">Herramientas utilizadas:</h2>
+<ul><li>espátula de madera,</li><li>espátula de plástico,</li><li>espátula de silicona,</li><li>cuchara ancha o espumadera con bordes suaves.</li></ul>
+<h2 id="tema-36" class="">Cómo influye la temperatura final de calentamiento en la calidad del requesón:</h2>
+<ul><li>Requesón delicado, plástico y más húmedo — elegir 38 °C</li><li>Requesón más denso, seco y desmenuzable — elegir 42 °C</li></ul>
+<h2 id="tema-37" class="">Calentamiento de la cuajada en pequeños volúmenes (hasta 4 litros) en casa.</h2>
+<p>Para volúmenes de hasta 4 litros, la cuajada puede calentarse en el horno en lugar de la cocina.</p>
+<p>Coloque la olla con la cuajada en el horno.</p>
+<p>Ajuste la temperatura del horno a aproximadamente 100 °C.</p>
+<p>Tiempo de calentamiento — 20–30 minutos.</p>
+<p>⚠️ El control de la temperatura es esencial:<br>mida la temperatura en el centro de la olla, no cerca de los bordes.<br>La cuajada debe alcanzar la temperatura objetivo de 38–42 °C.</p>
+<h2 id="tema-38" class="">6. Moldeado (traslado de la cuajada) después del calentamiento a 38–42 °C</h2>
+<p>Una vez que la cuajada alcanza la temperatura objetivo — 38–42 °C, se procede al moldeado (traslado de la cuajada).</p>
+<p>Para producción doméstica (5–50 L), se utiliza:<br>— moldes para cuajada o queso con perforación fina,<br>— un colador forrado con tela quesera o gasa,<br>— bolsas pequeñas o medianas de lavsan o tela quesera.</p>
+<p>Para producción artesanal y de pequeña escala (50–500 L), se utiliza:<br>— moldes finamente perforados para varios kilogramos,<br>— bolsas grandes de lavsan perforadas (10–30 kg),<br>— mesas de drenaje inclinadas forradas con tela quesera,<br>— carros o cubas de drenaje con fondo perforado.</p>
+<h2 id="tema-39" class="">Métodos de transferencia de la cuajada.</h2>
+<p>En condiciones domésticas se utiliza un tamiz de tamaño adecuado.<br>La cuajada se transfiere con suavidad para preservar su estructura y evitar daños mecánicos.</p>
+<p>Cuando se trabaja con volúmenes mayores (100–500 L):</p>
+<p>1. Retirada parcial del suero.<br>Primero se elimina el suero de la superficie para que la cuajada se asiente y no flote.<br>Esto se realiza con un cucharón o una válvula de drenaje, si está disponible.</p>
+<p>2. Drenaje por la salida inferior (si está disponible).<br>Se abre la salida inferior.<br>El suero drena primero, seguido de la cuajada que sale lentamente hacia la mesa de drenaje.<br>Para evitar la pérdida de cuajada junto con el suero, se utiliza una rejilla de drenaje o inserto filtrante.</p>
+<p>3. Transferencia manual (si no hay salida de drenaje).<br>La cuajada se transfiere utilizando:<br>— un tamiz metálico o cucharón,<br>— un recipiente de acero inoxidable.<br>La cuajada se coloca cuidadosamente, sin dejarla caer, para no romper la estructura del grano.</p>
+<p>4. Colocación sobre la mesa o carro de drenaje.<br>La mesa de drenaje se reviste con tela quesera.<br>La cuajada se coloca en una capa de 20–30 cm y se distribuye de manera uniforme.<br>El suero drena por gravedad, sin aplicar presión.</p>
+<p>5. Método alternativo.<br>Para grandes volúmenes, la cuajada puede colocarse en grandes bolsas de lavsan perforadas situadas sobre un carro de drenaje.<br>Este método es práctico y ayuda a prevenir pérdidas de cuajada.</p>
+<p>La cuajada no debe dejarse caer en los moldes ni sobre la mesa de drenaje.</p>
+<p>Si se deja caer desde una altura:</p>
+<ul><li>el grano de la cuajada se daña,</li><li>se rompe en partículas muy pequeñas,</li><li>puede pasar a través de los orificios de drenaje,</li><li>el rendimiento de cuajada se reduce.</li></ul>
+<p>El tamiz, cucharón o cazo debe bajarse lo más cerca posible — casi hasta el fondo del molde.<br>La cuajada debe colocarse lenta y cuidadosamente.</p>
+<p>De este modo, el grano permanece grande e intacto, drena correctamente y se evitan pérdidas de proteína, garantizando máximo rendimiento y una textura estable.</p>
+<h2 id="tema-40" class="">Moldeado de la cuajada calentada en el horno</h2>
+<h2 id="tema-41" class="">7. Drenaje (autoprensado).</h2>
+<p>Después de colocar la cuajada en los moldes, comienza la separación natural del suero.<br>Este proceso es crítico para la formación de la estructura y el contenido de humedad de la cuajada.</p>
+<p>Duración del drenaje.</p>
+<p>Mínimo: 4–6 horas<br>Máximo: 12–16 horas<br>El conteo comienza desde el momento en que la cuajada se coloca en los moldes.</p>
+<p>Condiciones de drenaje.</p>
+<p>Temperatura ambiente: 18–22 °C<br>Los moldes se colocan sobre una superficie de drenaje,<br>el suero drena de forma natural por gravedad, sin presión externa.</p>
+<p>Efecto del drenaje en la textura.</p>
+<p>Drenaje corto (4–6 horas):<br>— la cuajada es más húmeda, tierna y jugosa,<br>— la textura es suave y delicada.</p>
+<p>Drenaje más largo (hasta 16 horas):<br>— se libera más suero,<br>— la textura se vuelve más densa y seca,<br>— el sabor se vuelve más concentrado y pronunciado.</p>
+<h2 id="tema-42" class="">8. Manipulación del requesón después del drenaje.</h2>
+<p>Después de finalizar el drenaje, el requesón debe desmenuzarse.<br>Esto hace que la masa sea uniforme, suelta y lista para el salado.</p>
+<p>Herramientas utilizadas para el desmenuzado.</p>
+<p>En casa:<br>— manos limpias,<br>— espátula,<br>— cuchara de madera,<br>— tenedor,<br>— espátula de goma o silicona.</p>
+<p>En producción:<br>— palas perforadas,<br>— mezcladores de paletas,<br>— desmenuzadores especiales para requesón.</p>
+<p>Cómo se realiza el desmenuzado.</p>
+<ul><li>la masa se separa suavemente,</li><li>se rompen las capas,</li><li>se reducen los trozos grandes,</li><li>se logra una granulación uniforme.</li></ul>
+<p>El desmenuzado es importante para:<br>— eliminar capas compactas grandes,<br>— asegurar una distribución uniforme de la humedad,<br>— preparar el requesón para el envasado posterior.</p>
+<p>Cuanto más cuidadoso sea el desmenuzado,<br>más delicada será la estructura y más uniforme la textura del producto final.</p>
+<h2 id="tema-43" class="">9. Envasado y almacenamiento.</h2>
+<p>Después del desmenuzado, el requesón está listo para el envasado y enfriamiento.</p>
+<h2 id="tema-44" class="">Envasado.</h2>
+<p>En casa:<br>— el requesón se coloca en recipientes de plástico con tapa,<br>— o se transfiere a frascos de vidrio o recipientes de cerámica.</p>
+<p>En volúmenes de producción:<br>— se envasa en bandejas aptas para alimentos,<br>— bolsas al vacío.</p>
+<h2 id="tema-45" class="">Almacenamiento.</h2>
+<ul><li>temperatura de almacenamiento: 2–4 °C,</li><li>vida útil recomendada: 3–10 días.</li></ul>
+<p>En casa, el requesón debe mantenerse siempre cubierto<br>para evitar que se seque.</p>
+<p>Grandes volúmenes (producción):<br>— en bandejas — se requiere film o tapas para evitar el secado,<br>— a granel — se cubre con tela de algodón o film.</p>
+<p>Importante:<br>cuanto más rápido se enfríe el requesón a 2–4 °C después del drenaje,<br>mejor se conservan su delicadeza, humedad y sabor limpio.</p>
+<h2 id="tema-46" class="">Por qué el cuajado se transfiere a pH 4,6.</h2>
+<p>A pH 4,6, la proteína caseína alcanza su punto isoeléctrico.<br>Esto significa:</p>
+<ul><li>máxima retención de humedad,</li><li>un cuajado firme pero elástico,</li><li>una estructura lisa y estable,</li><li>mínimas pérdidas de proteína en el suero,</li><li>alto rendimiento de cuajada.</li></ul>
+<p>Exactamente a pH 4,6, la masa de cuajada:</p>
+<ul><li>libera el suero fácilmente,</li><li>no se rompe,</li><li>forma el nivel correcto de humedad y textura.</li></ul>
+<p>❗️ Qué ocurre si la cuajada se transfiere antes — a pH 4,8–5,0.</p>
+<ul><li>la cuajada es demasiado débil,</li><li>es blanda, gelatinosa y frágil,</li><li>se producen pérdidas importantes de proteína.</li></ul>
+<p>La cuajada débil pasa a través de las perforaciones del molde<br>y los copos proteicos se pierden con el suero.</p>
+<p>→ El rendimiento disminuye un 10–25 %.</p>
+<p>Una cuajada insuficientemente ácida retiene demasiada humedad, dando como resultado un producto:</p>
+<ul><li>excesivamente húmedo,</li><li>que acidifica más lentamente,</li><li>que puede desarrollar amargor por un drenaje incorrecto.</li></ul>
+<p>Tras el enfriamiento, la cuajada se vuelve floja y acuosa.</p>
+<p>❗️ Qué ocurre si la cuajada se sobreacidifica — por debajo de pH 4,4.</p>
+<p>Cuando la acidez sigue aumentando (pH &lt; 4,4):</p>
+<ul><li>el exceso de acidez daña la red proteica → la estructura se vuelve frágil,</li><li>la cuajada se vuelve seca y quebradiza,</li><li>no se puede lograr una textura tierna y plástica,</li><li>se libera un exceso de humedad,</li><li>la textura se vuelve granulosa,</li><li>la cuajada permanece demasiado ácida incluso tras el enfriamiento.</li></ul>
+<p>El rendimiento disminuye.</p>
+<p>Cuanto más bajo es el pH, más fuerte es la coagulación proteica<br>y menos humedad se retiene →<br>el rendimiento se reduce en un 5–15 %</p></article>
+  </div>
+  <footer class="footer">Curso de elaboración de requesón · Cottage cheese</footer>
+</main>
+</div>
+<script>
+const sidebar=document.getElementById('sidebar');
+const toggle=document.getElementById('menuToggle');
+toggle.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('open')));
+const links=[...document.querySelectorAll('.nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+     }
+   });
+ },{rootMargin:'-12% 0px -75% 0px'});
+ sections.forEach(s=>observer.observe(s));
+}
+</script>
+</body>
+</html>
